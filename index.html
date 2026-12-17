@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#172e50" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Ameridle • Daily American geography challenge</title>
+    <link rel="icon" href="logo.svg" />
+    <link rel="apple-touch-icon" href="180.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <img alt="" src="logo.svg" />
+        <div class="brand">
+          Ameridle<small>Your daily American geography challenge.</small>
+        </div>
+        <nav>
+          <button id="help" aria-label="How to play" data-icon="help"></button
+          ><button id="stats" aria-label="Statistics" data-icon="stats"></button
+          ><button
+            id="settings"
+            aria-label="Settings"
+            data-icon="settings"
+          ></button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <p id="storageError" role="alert" hidden>
+        Browser storage is unavailable. Progress may be lost on reload.
+      </p>
+      <section class="modes">
+        <button id="daily">
+          <i data-icon="calendar"></i>Daily <span id="number"></span></button
+        ><button id="practice"><i data-icon="infinity"></i>Practice</button>
+      </section>
+      <section class="question">
+        <div>
+          <label id="stage"></label>
+          <h1 id="title">Loading map…</h1>
+        </div>
+        <div class="counter">
+          <i data-icon="target"></i><strong id="count">0</strong>
+          <span id="unit">guesses</span>
+        </div>
+      </section>
+      <section class="board">
+        <svg
+          viewBox="0 0 900 510"
+          id="map"
+          role="img"
+          aria-label="Interactive United States map"
+        >
+          <g><g id="pins"></g></g>
+        </svg>
+        <div class="compass">
+          N<svg viewBox="0 0 32 34">
+            <path fill="#ef4347" d="M16 1 8 19 16 16 24 19Z" />
+            <path fill="#314766" d="M16 33 8 19 16 16 24 19Z" />
+          </svg>
+        </div>
+        <div class="tools">
+          <button id="plus" aria-label="Zoom in" data-icon="plus"></button
+          ><button id="minus" aria-label="Zoom out" data-icon="minus"></button
+          ><button
+            id="reset"
+            aria-label="Recenter map"
+            data-icon="reset"
+          ></button>
+        </div>
+        <div id="legend"></div>
+      </section>
+      <form id="form">
+        <div class="field">
+          <i data-icon="search"></i
+          ><input
+            type="text"
+            aria-label="Your guess"
+            id="input"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="words"
+            spellcheck="false"
+            enterkeyhint="go"
+            maxlength="120"
+            role="combobox"
+            aria-controls="options"
+            aria-expanded="false"
+            disabled
+          />
+          <div id="options" role="listbox"></div>
+        </div>
+        <button class="primary" disabled id="submit">
+          Guess<i data-icon="arrow"></i>
+        </button>
+      </form>
+      <div id="message" role="status"></div>
+      <div id="actions"></div>
+      <section id="history"></section>
+    </main>
+    <dialog>
+      <button id="close" data-icon="close" aria-label="Close"></button>
+      <div id="content"></div>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
