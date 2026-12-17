@@ -1,0 +1,4 @@
+numpy==2.5.5
+scipy==1.18.1
+pyshp==3.2.0
+shapely==2.2.0
